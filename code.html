@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .titanium-gradient {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e1e3e4 100%);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        /* Carousel Custom Styles */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+        .carousel-item {
+            scroll-snap-align: center;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c2c6d3",
+                      "on-tertiary-container": "#c3c2c2",
+                      "secondary": "#5e5e5e",
+                      "on-surface-variant": "#424752",
+                      "on-tertiary-fixed-variant": "#464747",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#191c1d",
+                      "surface-variant": "#e1e3e4",
+                      "surface-dim": "#d9dadb",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#c6c6c6",
+                      "tertiary-container": "#505050",
+                      "tertiary": "#393939",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed": "#1b1b1b",
+                      "secondary-fixed": "#e2e2e2",
+                      "surface-container-highest": "#e1e3e4",
+                      "background": "#f8f9fa",
+                      "surface-bright": "#f8f9fa",
+                      "surface": "#f8f9fa",
+                      "primary-fixed-dim": "#acc7ff",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#001a40",
+                      "on-secondary-fixed-variant": "#474747",
+                      "on-background": "#191c1d",
+                      "tertiary-fixed-dim": "#c7c6c6",
+                      "primary-container": "#034ea2",
+                      "outline": "#737783",
+                      "surface-tint": "#215db1",
+                      "inverse-surface": "#2e3132",
+                      "on-primary-fixed-variant": "#004591",
+                      "on-secondary-container": "#646464",
+                      "on-primary-container": "#a6c3ff",
+                      "primary-fixed": "#d7e2ff",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "surface-container-high": "#e7e8e9",
+                      "inverse-primary": "#acc7ff",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container": "#edeeef",
+                      "inverse-on-surface": "#f0f1f2",
+                      "primary": "#003878",
+                      "tertiary-fixed": "#e4e2e2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "20px",
+                      "stack-md": "64px",
+                      "gutter": "24px",
+                      "stack-sm": "32px",
+                      "stack-xl": "120px",
+                      "container-max": "1440px",
+                      "margin-tablet": "40px",
+                      "margin-desktop": "80px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Geist"],
+                      "display-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-sm": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Educational Disclaimer (Mandatory Shell Component) -->
+<div class="w-full flex justify-center items-center px-margin-mobile md:px-margin-desktop bg-surface-container py-4">
+<p class="text-label-sm font-label-sm text-center text-on-surface">
+            หมายเหตุ (Disclaimer): เว็บไซต์นี้จัดทำขึ้นเพื่อประกอบกิจกรรมการเรียนการสอนในรายวิชา BUS101: Principles of Marketing เท่านั้น โดยเป็นส่วนหนึ่งของโครงการศึกษาเชิงวิชาการ เว็บไซต์นี้ไม่ได้เป็นเว็บไซต์อย่างเป็นทางการของ Samsung และไม่มีวัตถุประสงค์เพื่อการค้า การจำหน่ายสินค้า หรือการแสวงหาผลกำไรใด ๆ
+        </p>
+</div>
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-xl transition-all duration-300 py-4">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="text-headline-sm font-headline-sm font-bold tracking-tighter text-on-surface">SAMSUNG</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 text-label-sm font-label-sm" href="#features">Features</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 text-label-sm font-label-sm" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-300 text-label-sm font-label-sm" href="#specs">Tech Specs</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">search</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">shopping_cart</span>
+</div>
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg font-bold hover:opacity-90 transition-opacity">
+                    Buy Now
+                </button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Section 1: Hero -->
+<section class="relative overflow-hidden min-h-[90vh] flex items-center bg-surface-bright">
+<div class="w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid md:grid-cols-2 gap-12 items-center py-stack-md">
+<div class="z-10 order-2 md:order-1">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6 leading-tight">
+                        Galaxy S24 Ultra: Welcome to the era of mobile AI
+                    </h1>
+<p class="text-body-lg font-body-lg text-secondary mb-10 max-w-lg">
+                        ก้าวเข้าสู่ยุคใหม่แห่งพลังประมวลผล สัมผัสความแข็งแกร่งระดับ Titanium ที่มาพร้อมกับขุมพลัง Galaxy AI ที่จะเปลี่ยนวิถีการใช้ชีวิตของคุณไปตลอดกาล
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-container text-white px-10 py-4 rounded-lg font-bold text-body-md font-body-md hover:scale-[1.02] transition-transform">
+                            Pre-order Now
+                        </button>
+<button class="border border-outline text-on-surface px-10 py-4 rounded-lg font-bold text-body-md font-body-md hover:bg-surface-container transition-colors">
+                            Learn More
+                        </button>
+</div>
+</div>
+<div class="relative order-1 md:order-2 h-[400px] md:h-[600px] w-full flex justify-center items-center">
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-3xl"></div>
+<img class="relative z-10 w-full h-full object-contain drop-shadow-2xl" data-alt="A highly detailed 3D product render of the Samsung Galaxy S24 Ultra in Titanium Gray, positioned heroically against a minimalist, high-tech background with soft cinematic lighting. The phone's sleek metallic textures and crisp quad-camera system are emphasized, reflecting a clean and premium light-mode aesthetic that communicates power and professional elegance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyMeNdaHVcw0zKZJwpzd-fwJU9mK35LwybIrSFcrGXGLtJ3YIqlJJG9KYnWMr-Hbf57vHRb9GOlF90R2C1Qx0oNQDELnZXZZ0bQCMKtycrw-9cKyAR-XulSioqaIwND-PjRvlw95rX_KJFmjjdAo-2LyfegkdvD3xBHoNbf6tPBLFZWf_2fv1SxzVuePdO2Lxl0DtagFVPQjpq1ff7tIvoVeNnoDx0S1wg7FLSKnmCRxslnlJsQTpuwWH4IGS7Axafa9GqolknkNE"/>
+</div>
+</div>
+</section>
+<!-- Section 2: Product Features (Bento Grid) -->
+<section class="py-stack-xl bg-white" id="features">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-16">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">นวัตกรรมที่เหนือชั้น</h2>
+<div class="h-1 w-20 bg-primary-container"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Circle to Search -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl bg-surface-container-low h-[500px]">
+<div class="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
+<img class="w-full h-full object-cover" data-alt="A lifestyle photograph of a professional using the S Pen on a Galaxy S24 Ultra screen to draw a circle around a high-end designer bag in a digital photo. The screen shows the 'Circle to Search' Google feature in action, with vibrant, clean UI elements. The setting is a brightly lit, modern café with a sophisticated light-mode atmosphere and shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5nSnMARrWIyhbrTNoUVm_SWoZs4hTA_01y1sfiTNz5VYRpJnPSqN-Ms7EIl4V5XDhBfy1lU1Lyp4jTqwYKQPGRME-Ao8RySOJOBkVnN0pAU7072NO1glWKo49MnHstsYKNeTjbqgtbLGuqKrTvNjVcvV238Riy10BCVbtIwUVCZQObKDufY3t01W8LPWkNlv48XRJQ6_DSStv1Nb3-QBiCbfdTrybXUo4z9dGU_qURFXVVbuo_nQyaHDRkS-M2l4EFhk7Ox6pSe0"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-10 text-white">
+<h3 class="text-headline-sm font-headline-sm mb-2">Circle to Search</h3>
+<p class="text-body-md font-body-md opacity-90 max-w-md">อยากรู้อะไร ก็แค่วง ค้นหาทุกอย่างบนหน้าจอได้ทันทีด้วยความร่วมมือกับ Google</p>
+</div>
+</div>
+<!-- 200MP Camera -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl bg-surface-container-high h-[500px]">
+<div class="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
+<img class="w-full h-full object-cover" data-alt="An extreme close-up of the Samsung Galaxy S24 Ultra's sophisticated camera lens array. The lighting highlights the intricate optical components and the 200MP sensor technology. The background is a clean, minimalist studio setup with soft reflections on the titanium frame, emphasizing precision engineering and high-resolution photography capabilities in a professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ0rk7lUoXC1afsAKfK5TEe6CNLYrN357BMWxwlJqyXbSjhiBimUq_qqWJWKOEk1I2jBtT3EtNDPF5FsaT6715vRCBcGDGBC1xjQpKygYx2vOgcHOiIgj486DKHUX77UengWWd4HSuYYmd_BNuFJyLJkMYzEV5IuT8ti59Je0dMbrjBWhdzktlmnYHZYsJrJL0a9wLDlwQ-63lUlQOBRKU5LetDbrTdqGKmB5yoZRLcc-3jFyJrxr4znlP_rxoEEhely6g5RcnosI"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<h3 class="text-headline-sm font-headline-sm mb-2">200MP Precision</h3>
+<p class="text-body-md font-body-md opacity-90">เก็บทุกรายละเอียดด้วยกล้องที่ดีที่สุดเท่าที่เคยมีมาในสมาร์ทโฟน</p>
+</div>
+</div>
+<!-- Snapdragon & Performance -->
+<div class="md:col-span-6 group relative overflow-hidden rounded-xl bg-surface-container-high h-[400px]">
+<div class="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
+<img class="w-full h-full object-cover" data-alt="A conceptual digital illustration of the Snapdragon 8 Gen 3 Mobile Platform chip, glowing with electric energy and pulsing light paths. The visual style is futuristic and high-tech, using a palette of blues and metallics. This symbolizes extreme processing speed and AI power, set against a dark, tech-oriented backdrop that makes the processor stand out as the brain of the device." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ8d13xBS2ri7pXEY_E24cRc9RRufcUnkg60L-ZfKAfy3_arWZVgJzzydcaQ-zFvlt4TBDjmsb2i5YQ_1AxRfB6GxKl8PPu1teb-0h-mAS1lcfvCtNMbokgE--xDTpAUHp9SCNTmaMDUfXRJO8tuQLWxlsP3wur3NMcfy3kvr1KB88GqXv2ag0npLnHyUbsuGofDWWf73KBvB7ArZjnGQ2KO9sDw9Ab9KGBLrg7Upzv7KLqKFO06oU7w_etCPkZJdv4YMYkww715o"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8 text-white">
+<h3 class="text-headline-sm font-headline-sm mb-2">Snapdragon 8 Gen 3</h3>
+<p class="text-body-md font-body-md opacity-90">ทรงพลังที่สุดเพื่อการเล่นเกมและการทำงานหนักแบบ Multitasking</p>
+</div>
+</div>
+<!-- AI Translate -->
+<div class="md:col-span-6 group relative overflow-hidden rounded-xl bg-surface-container h-[400px]">
+<div class="p-10 flex flex-col h-full justify-center">
+<span class="material-symbols-outlined text-primary text-5xl mb-6">translate</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-4">Live Translate</h3>
+<p class="text-body-md font-body-md text-secondary max-w-md">ทลายกำแพงทางภาษาด้วยการแปลบทสนทนาแบบเรียลไทม์ระหว่างการโทร เพื่อการสื่อสารที่ไร้พรมแดน</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Target Audience & Value -->
+<section class="py-stack-xl bg-surface-container-lowest">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row items-center gap-16">
+<div class="w-full md:w-1/2">
+<img class="rounded-xl shadow-lg w-full h-[500px] object-cover" data-alt="A wide-angle lifestyle shot of a creative professional in a bright, modern studio apartment. They are sitting on a minimalist desk, using the Galaxy S24 Ultra and its S Pen to edit a detailed architectural drawing. The morning light floods the room, creating a clean and productive atmosphere. The scene highlights the phone as a versatile tool for professionals, emphasizing the integration of hardware and productivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1wtNZzXyIxrL65zfaFfc7mMQUnR-nLfDep8XpNdToZw1X-5XsD85H5n-zYiqqUDnhDnD80NVJu25beAotNNjPJ86VDTWQLDZZdr4ot2M4O7b9JZfrl_3lh06sX8TaOiaMRx2PeByKxzLQM2l9WePP-TCbmxZkR3Vv28FukwVa_OQlySZ1uIl2mySYO74MtdJLwLMArzJ4AGztYEn0PCVN_rmnTn0UEUSEjKzQ299vuYg3HBPNjTAbAb_UKFAnI38VoaDi0abVU5E"/>
+</div>
+<div class="w-full md:w-1/2">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-6 leading-tight">
+                            The Ultimate Tool for Professionals and Creators
+                        </h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface mb-1">Built-in S Pen</h4>
+<p class="text-body-md text-secondary">จดบันทึก ร่างไอเดีย หรือควบคุมการนำเสนอได้ง่ายๆ ด้วยปากกาที่แม่นยำระดับพิกเซล</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">battery_full</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface mb-1">Long-lasting Battery</h4>
+<p class="text-body-md text-secondary">แบตเตอรี่อึดทนนานที่ออกแบบมาให้พร้อมสำหรับการทำงานตลอดวัน ไม่ว่างานจะหนักแค่ไหน</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">security</span>
+</div>
+<div>
+<h4 class="text-body-lg font-bold text-on-surface mb-1">Samsung Knox</h4>
+<p class="text-body-md text-secondary">ระบบความปลอดภัยระดับเกรดทหาร ปกป้องข้อมูลส่วนบุคคลและงานสำคัญของคุณอย่างเหนือชั้น</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Models & Colors -->
+<section class="py-stack-xl bg-white" id="gallery">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="mb-16 text-center">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">Models and Colors</h2>
+<p class="text-body-lg font-body-lg text-secondary max-w-2xl mx-auto">Experience the strength and elegance of the new Titanium finish, available in four sophisticated colors designed to complement your style.</p>
+</div>
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div class="order-2 md:order-1">
+<img alt="Samsung Galaxy S24 Ultra in Titanium Gray, Black, Violet, and Yellow" class="w-full h-auto rounded-2xl shadow-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2DjKYD7_0P9dcyMK1L5aMhpTDSSd_iKMqsFsmp7VWId_dz1IK0Oh0Qzsri-hlVCM7uXLT6QKCr7khl79iPrQrq_l2-1DkjmxLX-patkdXSiveEnqeIZz98-Nl0A3IuyP52XX2AYRNikyeJnYFpynoIenIgMeTIoUpumQ8QTcmSejXJBS4Cnmx4X9bg8QIlWoDtNNqhGSDgwJ8PT8QDuDYatEk2L_ZVk-a3JTvlfDhNrGd-yjpXZEpLidssHP1b4TfbEKanP3c0gI"/>
+</div>
+<div class="order-1 md:order-2 space-y-8">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-6">Titanium Horizon</h3>
+<p class="text-body-md text-secondary mb-8">A new era of durability. The Galaxy S24 Ultra features a titanium frame that's as tough as it is beautiful, providing a premium feel and enhanced scratch resistance.</p>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border border-outline-variant bg-[#8E8E90] shadow-sm"></div>
+<div>
+<p class="font-bold text-on-surface">Titanium Gray</p>
+<p class="text-sm text-secondary">The signature look of strength</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border border-outline-variant bg-[#2C2C2C] shadow-sm"></div>
+<div>
+<p class="font-bold text-on-surface">Titanium Black</p>
+<p class="text-sm text-secondary">Timeless and professional</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border border-outline-variant bg-[#534B62] shadow-sm"></div>
+<div>
+<p class="font-bold text-on-surface">Titanium Violet</p>
+<p class="text-sm text-secondary">Bold and distinctive</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border border-outline-variant bg-[#E9E0C1] shadow-sm"></div>
+<div>
+<p class="font-bold text-on-surface">Titanium Yellow</p>
+<p class="text-sm text-secondary">Bright and energetic</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Pricing -->
+<section class="py-stack-xl bg-surface">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">พร้อมเป็นเจ้าของหรือยัง?</h2>
+<p class="text-body-lg font-body-lg text-secondary mb-12">เลือก Galaxy S24 Ultra รุ่นที่เหมาะกับคุณ</p>
+<div class="max-w-xl mx-auto bg-white p-10 rounded-2xl border border-outline-variant shadow-sm">
+<div class="text-label-sm font-label-sm text-primary uppercase tracking-widest mb-4">Starting Price</div>
+<div class="text-display-lg-mobile font-bold text-on-surface mb-2">46,900 THB</div>
+<p class="text-body-md text-secondary mb-8">หรือผ่อนชำระ 0% นานสูงสุด 10 เดือน ผ่านบัตรเครดิตที่ร่วมรายการ</p>
+<ul class="text-left space-y-4 mb-10 border-y border-outline-variant py-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-md">ฟรี Galaxy Buds2 Pro เมื่อพรีออเดอร์</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-md">รับสิทธิ์ Samsung Care+ นาน 1 ปี</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-body-md">สิทธิพิเศษการนำเครื่องเก่ามาแลกใหม่</span>
+</li>
+</ul>
+<button class="w-full bg-primary-container text-white py-5 rounded-lg font-bold text-body-lg hover:opacity-90 transition-opacity">
+                        Order Now
+                    </button>
+</div>
+</div>
+</section>
+<!-- Section 6: Future of Galaxy -->
+<section class="py-stack-xl bg-white border-t border-outline-variant/30" id="future">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">Future of Galaxy</h2>
+<p class="text-body-lg font-body-lg text-secondary max-w-3xl mx-auto">สัมผัสวิสัยทัศน์แห่งอนาคต นวัตกรรมที่ก้าวล้ำเหนือจินตนาการกับไลน์อัปใหม่ที่กำลังจะมาถึง</p>
+</div>
+<div class="relative mb-16 rounded-3xl overflow-hidden shadow-2xl bg-surface-container-low group">
+<img alt="Future Samsung Galaxy Lineup Showcase" class="w-full h-auto object-cover transform transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKtgzCOhjkrxvDN0NBX2gc4QDYGpB4leZz6yWVNH5EadNk5PY1UoPH7ou1YDEuCcsff7Sqf-LLIugiSyIE8UaxSGQybutx2uMO-r7ZHAsRyvGHYDEn2POVv-qRA9aRlA0KE6IlyraLShwtorrFgT_okz79QfN6YlZ5B0WmMzZZQisEp1Q5plqC5q6PcqQMg9GCCspmIbVL8JcJZ1cJpdxhe8Cyeulu9EDEq7PlrH-PAv3XPfKVUfGd3_XQPNrzdtj-6RFbbQz8h00"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 text-on-surface">
+<span class="text-label-sm font-label-sm bg-primary/10 text-primary px-3 py-1 rounded-full mb-3 inline-block">Concept Vision 2025-2026</span>
+<p class="text-body-md font-medium">สัมผัสประสบการณ์ Titanium Horizon ในรูปแบบใหม่</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Flip8 -->
+<div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 hover:border-primary/30 transition-all cursor-pointer group">
+<h4 class="text-headline-sm font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Galaxy Z Flip8</h4>
+<div class="h-0.5 w-10 bg-primary mb-6"></div>
+<ul class="space-y-3 text-secondary text-body-md">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">filter_vintage</span> Holographic Flex Window</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">memory</span> Snapdragon 8 Gen 4 AI</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">draw</span> Seamless Ultra Thin Glass</li>
+</ul>
+</div>
+<!-- Card 2: Fold8 -->
+<div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 hover:border-primary/30 transition-all cursor-pointer group">
+<h4 class="text-headline-sm font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Galaxy Z Fold8</h4>
+<div class="h-0.5 w-10 bg-primary mb-6"></div>
+<ul class="space-y-3 text-secondary text-body-md">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">grid_view</span> 8.2" Dynamic AMOLED 5X</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">bolt</span> Zero-Gap Hinge Tech</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">auto_awesome</span> Galaxy AI Pro 2.0</li>
+</ul>
+</div>
+<!-- Card 3: Fold8 Ultra -->
+<div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 hover:border-primary/30 transition-all cursor-pointer group">
+<h4 class="text-headline-sm font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Z Fold8 Ultra</h4>
+<div class="h-0.5 w-10 bg-primary mb-6"></div>
+<ul class="space-y-3 text-secondary text-body-md">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">layers</span> Titanium Core Structure</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">edit</span> Integrated S Pen 2.0</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">photo_camera</span> 250MP Quad System</li>
+</ul>
+</div>
+<!-- Card 4: S26 Ultra -->
+<div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 hover:border-primary/30 transition-all cursor-pointer group">
+<h4 class="text-headline-sm font-bold text-on-surface mb-2 group-hover:text-primary transition-colors">Galaxy S26 Ultra</h4>
+<div class="h-0.5 w-10 bg-primary mb-6"></div>
+<ul class="space-y-3 text-secondary text-body-md">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">diamond</span> Diamond-Carbon Coating</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">rocket_launch</span> Hyper-AI Processing</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">visibility</span> Under-Display 2.0 Tech</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Model Carousel Section -->
+<section class="py-stack-xl bg-surface-container-low overflow-hidden" id="model-carousel">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4">Discover the Lineup</h2>
+<p class="text-body-lg text-secondary">Explore the latest in Galaxy innovation.</p>
+</div>
+<div class="relative group">
+<div class="carousel-container flex overflow-x-auto gap-gutter hide-scrollbar pb-8" id="carousel">
+<!-- Galaxy S24 Ultra Card -->
+<div class="carousel-item flex-none w-[85%] md:w-[400px] bg-white rounded-xl shadow-sm border border-outline-variant/30 transition-all duration-300 hover:shadow-md">
+<div class="aspect-square bg-[#F8F9FA] overflow-hidden rounded-t-xl p-8 flex items-center justify-center">
+<img alt="Galaxy S24 Ultra" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1d9JpyohGVg2YOnSlAm6N5cyMfL47qfQRaHMXjEh1CXBFbxQ0_1im-iZmhY6v8xVzc6uxGuN-kZwQX27cPIM9i60U1EHjkZhf4RTXOV69W9co7xY1njNzC-8Bkis-XTF1c51YVlbkcd_xtk6onI8FfrZv4ZWcMfDQm9k2DELRhyqqP7LJMEn8UqmA5mFAr6xAULKvluoqnOp8U0qp3UWmhiZPr9Tqmggd_dcX2ADh1hkyZPX8C4SiuHqRB0lZ0Z3FFN3LauRJ1Os"/>
+</div>
+<div class="p-8">
+<span class="text-label-sm font-label-sm text-primary uppercase mb-2 block">AI Phone</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">Galaxy S24 Ultra</h3>
+<p class="text-secondary text-body-md mb-6">200MP Main Camera, S Pen Integrated, Titanium Frame</p>
+<div class="flex items-center justify-between">
+<span class="text-body-lg font-bold text-on-surface">฿46,900</span>
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg text-label-sm font-bold hover:opacity-90 transition-opacity">Explore</button>
+</div>
+</div>
+</div>
+<!-- Galaxy Z Fold6 Card -->
+<div class="carousel-item flex-none w-[85%] md:w-[400px] bg-white rounded-xl shadow-sm border border-outline-variant/30 transition-all duration-300 hover:shadow-md">
+<div class="aspect-square bg-[#F8F9FA] overflow-hidden rounded-t-xl p-8 flex items-center justify-center">
+<img alt="Galaxy Z Fold6" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1d9JpyohGVg2YOnSlAm6N5cyMfL47qfQRaHMXjEh1CXBFbxQ0_1im-iZmhY6v8xVzc6uxGuN-kZwQX27cPIM9i60U1EHjkZhf4RTXOV69W9co7xY1njNzC-8Bkis-XTF1c51YVlbkcd_xtk6onI8FfrZv4ZWcMfDQm9k2DELRhyqqP7LJMEn8UqmA5mFAr6xAULKvluoqnOp8U0qp3UWmhiZPr9Tqmggd_dcX2ADh1hkyZPX8C4SiuHqRB0lZ0Z3FFN3LauRJ1Os"/>
+</div>
+<div class="p-8">
+<span class="text-label-sm font-label-sm text-primary uppercase mb-2 block">Large Screen</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">Galaxy Z Fold6</h3>
+<p class="text-secondary text-body-md mb-6">7.6" Main Display, Pro-grade AI, Slimmer Hinge</p>
+<div class="flex items-center justify-between">
+<span class="text-body-lg font-bold text-on-surface">฿63,900</span>
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg text-label-sm font-bold hover:opacity-90 transition-opacity">Explore</button>
+</div>
+</div>
+</div>
+<!-- Galaxy Z Flip6 Card -->
+<div class="carousel-item flex-none w-[85%] md:w-[400px] bg-white rounded-xl shadow-sm border border-outline-variant/30 transition-all duration-300 hover:shadow-md">
+<div class="aspect-square bg-[#F8F9FA] overflow-hidden rounded-t-xl p-8 flex items-center justify-center">
+<img alt="Galaxy Z Flip6" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1d9JpyohGVg2YOnSlAm6N5cyMfL47qfQRaHMXjEh1CXBFbxQ0_1im-iZmhY6v8xVzc6uxGuN-kZwQX27cPIM9i60U1EHjkZhf4RTXOV69W9co7xY1njNzC-8Bkis-XTF1c51YVlbkcd_xtk6onI8FfrZv4ZWcMfDQm9k2DELRhyqqP7LJMEn8UqmA5mFAr6xAULKvluoqnOp8U0qp3UWmhiZPr9Tqmggd_dcX2ADh1hkyZPX8C4SiuHqRB0lZ0Z3FFN3LauRJ1Os"/>
+</div>
+<div class="p-8">
+<span class="text-label-sm font-label-sm text-primary uppercase mb-2 block">Compact Icon</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">Galaxy Z Flip6</h3>
+<p class="text-secondary text-body-md mb-6">50MP Pro Camera, FlexWindow, All-day Battery</p>
+<div class="flex items-center justify-between">
+<span class="text-body-lg font-bold text-on-surface">฿39,900</span>
+<button class="bg-primary-container text-white px-6 py-2 rounded-lg text-label-sm font-bold hover:opacity-90 transition-opacity">Explore</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination Dots -->
+<div class="flex justify-center items-center gap-3 mt-8">
+<button class="carousel-dot w-2 h-2 rounded-full bg-primary-container transition-all duration-300" data-index="0"></button>
+<button class="carousel-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-300" data-index="1"></button>
+<button class="carousel-dot w-2 h-2 rounded-full bg-outline-variant transition-all duration-300" data-index="2"></button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-low border-t border-outline-variant">
+<div class="flex flex-col items-center w-full px-margin-mobile md:px-margin-desktop py-stack-md max-w-container-max mx-auto space-y-8">
+<div class="text-body-lg font-headline-sm font-bold text-on-surface">SAMSUNG</div>
+<div class="flex flex-wrap justify-center gap-8 md:gap-12">
+<a class="text-secondary hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Privacy Policy</a>
+<a class="text-secondary hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Terms of Service</a>
+<a class="text-secondary hover:text-primary transition-colors text-label-sm font-label-sm" href="#">Contact</a>
+</div>
+<div class="flex gap-6 text-on-surface">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">public</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">smartphone</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">support_agent</span>
+</div>
+<p class="text-label-sm font-label-sm text-secondary-fixed-dim text-center">
+                © 2024 Samsung Galaxy S24 Ultra Student Project.
+            </p>
+</div>
+</footer>
+<script>
+        // Simple scroll interaction for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('header');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-sm');
+                nav.classList.remove('py-4');
+                nav.classList.add('py-2');
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+
+        // Carousel Pagination Sync
+        const carousel = document.getElementById('carousel');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        const updateDots = () => {
+            const scrollLeft = carousel.scrollLeft;
+            const itemWidth = carousel.querySelector('.carousel-item').offsetWidth + 24; // width + gap
+            const activeIndex = Math.round(scrollLeft / itemWidth);
+
+            dots.forEach((dot, index) => {
+                if (index === activeIndex) {
+                    dot.classList.add('bg-primary-container', 'w-6');
+                    dot.classList.remove('bg-outline-variant', 'w-2');
+                } else {
+                    dot.classList.add('bg-outline-variant', 'w-2');
+                    dot.classList.remove('bg-primary-container', 'w-6');
+                }
+            });
+        };
+
+        carousel.addEventListener('scroll', updateDots);
+        
+        // Initial call to set correct state
+        updateDots();
+
+        // Dot click interaction
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.getAttribute('data-index'));
+                const itemWidth = carousel.querySelector('.carousel-item').offsetWidth + 24;
+                carousel.scrollTo({
+                    left: index * itemWidth,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body></html>
